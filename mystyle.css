@@ -1,0 +1,155 @@
+/* mystyle.css */
+
+/* 1. 색상 변수 정의 (블로그 _light.scss 테마와 완벽 동기화) */
+:root {
+    --pink: #f4a7b9;
+    --pink-light: #fce8ed;
+    --pink-deep: #e8849a;
+    --text: #34343c;
+    --text-muted: #757575;
+    --heading: #2a2a2a;
+    --border: #f3f3f3;
+    --bg: white;
+    --bg-soft: #f6f8fa;
+}
+
+/* 2. 전체 기본 스타일 */
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+    line-height: 1.6; 
+    margin: 0; 
+    padding: 0; 
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+/* 3. 헤더 및 네비게이션 */
+header { 
+    background-color: var(--bg-soft); 
+    padding: 4rem 10% 2rem; 
+    text-align: center; 
+    border-bottom: 1px solid var(--border); 
+}
+
+header h1 { color: var(--heading); font-size: 1.8rem; }
+header p { color: var(--text-muted); }
+
+nav { margin-top: 1.5rem; }
+nav a { 
+    margin: 0 12px; 
+    text-decoration: none; 
+    color: var(--pink-deep); 
+    font-weight: 600; 
+    transition: color 0.2s;
+}
+nav a:hover { 
+    color: var(--pink); 
+    text-decoration: underline;
+    text-decoration-color: var(--pink);
+}
+
+/* 4. 메인 컨텐츠 영역 */
+main { 
+    padding: 3rem 10%; 
+    max-width: 800px; 
+    margin: 0 auto; 
+}
+
+section { margin-bottom: 4rem; }
+
+/* 5. 제목 스타일 */
+h1, h2, h3, h4 { color: var(--heading); }
+h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* 6. About Me 리스트 스타일 */
+.about-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+.about-content li {
+    margin-bottom: 0.8rem;
+    color: var(--text);
+}
+
+/* 7. 프로젝트 카드 스타일 */
+.project-card { 
+    border: 1px solid var(--border); 
+    padding: 1.5rem; 
+    margin-bottom: 1.5rem; 
+    border-radius: 8px; 
+    background-color: var(--bg);
+    transition: all 0.2s ease;
+}
+.project-card:hover {
+    background-color: var(--pink-light);
+    border-color: var(--pink);
+    box-shadow: 0 4px 12px rgba(232, 132, 154, 0.15); 
+}
+.project-card h3 {
+    color: var(--pink-deep);
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+.card-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pink-deep);
+    text-decoration: none;
+}
+.card-link:hover { text-decoration: underline; }
+
+/* 8. 키워드 태그 */
+.keyword {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--pink-deep);
+    background-color: var(--pink-light);
+    border: 1px solid var(--pink);
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    margin-right: 0.3rem;
+    margin-bottom: 0.8rem;
+    display: inline-block; 
+}
+
+/* 9. Activities 스타일 (새로 추가됨) */
+.activity-item {
+    margin-bottom: 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--pink);
+}
+.activity-item h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--heading);
+}
+.activity-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* 10. 푸터 */
+footer { 
+    text-align: center; 
+    padding: 2rem; 
+    background-color: var(--bg-soft); 
+    font-size: 0.9rem; 
+    color: var(--text-muted);
+    border-top: 1px solid var(--border); 
+}
+.back-to-top {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color:var(--pink-deep);
+    color: var(--bg-soft);
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-family: 'Quicksand', sans-serif;
+}
