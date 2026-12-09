@@ -310,3 +310,8 @@ classDiagram
 * **`PortfolioItem`:** `#completedDate` 필드와 유효한 날짜 형식인지 검증하는 Guard Check 추가
 * **`PortfolioCatalog`:** `filter()` 또는 정렬 메서드에서 완료일 기준 내림차순 정렬 로직 추가
 * **`PortfolioRenderer` / `index.html`:** 폼에 날짜 입력 필드(`<input type="date">`)와 카드 내 완료일 표시 요소 추가
+
+## 6. 참고 자료 및 도구 활용
+
+* **수업 자료:** 객체지향 프로그래밍 강의안 (Week 01 ~ 04: 객체 모델, 캡슐화와 불변식, 객체 협력 및 의존성 주입, 상속과 합성)
+* **AI 도구 활용 (Gemini):** 기존 정적 HTML 포트폴리오를 4개 클래스(`PortfolioItem`, `PortfolioCatalog`, `PortfolioRenderer`, `PortfolioApp`) 구조로 리팩토링하는 과정에서 JavaScript(ES Modules) 문법 구현, 입력값 검증 로직 보완, 그리고 설계 문서(README) 구조화를 위한 보조 도구로 활용했습니다. 모든 클래스의 책임 분배와 동작 흐름은 직접 검토하고 로컬 환경에서 테스트하여 검증했습니다.
