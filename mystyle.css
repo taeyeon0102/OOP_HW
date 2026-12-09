@@ -153,3 +153,169 @@ footer {
     font-weight: bold;
     font-family: 'Quicksand', sans-serif;
 }
+/* 11. 검색 및 키워드 필터 영역 */
+#controls {
+    margin-bottom: 2.5rem;
+}
+
+.filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+
+.search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 1rem;
+    font-size: 0.95rem;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--pink-deep);
+    box-shadow: 0 0 0 3px var(--pink-light);
+}
+
+.keyword-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.filter-btn {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background-color: var(--bg-soft);
+    border: 1px solid #e4e4e7;
+    padding: 0.32rem 0.75rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    color: var(--pink-deep);
+    border-color: var(--pink);
+    background-color: var(--pink-light);
+}
+
+.filter-btn.active {
+    color: white;
+    background-color: var(--pink-deep);
+    border-color: var(--pink-deep);
+}
+
+/* 12. 카드 생성기 (접이식) */
+.card-generator {
+    border: 1px solid #ececec;
+    border-radius: 8px;
+    background-color: var(--bg-soft);
+    padding: 0.9rem 1.2rem;
+}
+
+.card-generator summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--pink-deep);
+    list-style: none;
+}
+
+.card-generator summary::-webkit-details-marker {
+    display: none;
+}
+
+.card-form {
+    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+}
+
+.form-row-inline {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.card-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.card-form input,
+.card-form select,
+.card-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    outline: none;
+}
+
+.card-form input:focus,
+.card-form select:focus,
+.card-form textarea:focus {
+    border-color: var(--pink-deep);
+    box-shadow: 0 0 0 3px var(--pink-light);
+}
+
+.submit-btn {
+    align-self: flex-start;
+    padding: 0.6rem 1.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    background-color: var(--pink-deep);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: var(--pink);
+}
+
+/* 13. 피드백 및 빈 결과 안내 */
+.feedback {
+    min-height: 1.4rem;
+    margin: 0.7rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.feedback.success {
+    color: #2e7d32;
+}
+
+.feedback.error {
+    color: #c62828;
+}
+
+.empty-message {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 1rem 0;
+}

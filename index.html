@@ -31,7 +31,7 @@
                 <p><strong>소프트웨어와 하드웨어의 접점을 고민하는 컴퓨터공학도입니다.</strong></p>
                 <ul>
                     <li><strong>Education:</strong> 한국외국어대학교 컴퓨터공학 전공 (2025 ~ 현재)</li>
-                    <li><strong>Experience:</strong>자대 학부연구생 (26.08 ~ 현재)</li>
+                    <li><strong>Experience:</strong> 자대 학부연구생 (26.08 ~ 현재)</li>
                     <li><strong>Tech Stack:</strong> Python(main), C/C++, Assembly, Pytorch, Git</li>
                     <li><strong>Core Interests:</strong> 
                         <br>- AI Model Compression (Quantization, Pruning)
@@ -42,81 +42,110 @@
             </div>
         </section>
 
-        <!-- 2. 스터디 및 연구 -->
+        <!-- 2. 검색, 태그 필터 및 카드 생성기 -->
+        <section id="controls">
+            <div class="filter-bar">
+                <input
+                    type="search"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="제목, 내용, 키워드로 검색..."
+                    aria-label="포트폴리오 항목 검색"
+                >
+                <div id="keyword-filters" class="keyword-filters"></div>
+            </div>
+
+            <!-- 카드 생성기 -->
+            <details class="card-generator">
+                <summary>+ 새 포트폴리오 카드 추가하기</summary>
+                <form id="card-form" class="card-form" novalidate>
+                    <div class="form-row">
+                        <label for="card-category">카테고리</label>
+                        <select id="card-category" name="category">
+                            <option value="research">Studies & Research</option>
+                            <option value="projects">Projects</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="card-title">제목</label>
+                        <input
+                            type="text"
+                            id="card-title"
+                            name="title"
+                            placeholder="예: 온디바이스 LLM 양자화 스터디"
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <label for="card-keywords">키워드 (쉼표로 구분)</label>
+                        <input
+                            type="text"
+                            id="card-keywords"
+                            name="keywords"
+                            placeholder="예: Quantization, On-device AI, PyTorch"
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <label for="card-content">내용 (미니 마크다운 지원: **굵게**, 줄 앞 - 리스트)</label>
+                        <textarea
+                            id="card-content"
+                            name="content"
+                            rows="5"
+                            placeholder="**요약 문장**&#10;- **핵심 항목:** 세부 설명"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row-inline">
+                        <div class="form-row">
+                            <label for="card-link-label">링크 이름 (선택)</label>
+                            <input
+                                type="text"
+                                id="card-link-label"
+                                name="linkLabel"
+                                placeholder="예: GitHub ➔"
+                            >
+                        </div>
+                        <div class="form-row">
+                            <label for="card-link-url">링크 주소 (선택)</label>
+                            <input
+                                type="text"
+                                id="card-link-url"
+                                name="linkUrl"
+                                placeholder="https://... 또는 /blog/..."
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">카드 추가</button>
+                </form>
+            </details>
+
+            <p id="form-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- 3. 스터디 및 연구 (동적 렌더링 영역) -->
         <section id="research">
             <h2>Studies & Research</h2>
-
-            <div class="project-card">
-                <h3>CMU 11-785 Deep Learning 기초 원리 및 구현 스터디 (진행중)</h3>
-                <span class="keyword">Deep Learning</span>
-                <span class="keyword">CMU 11-785</span>
-                <span class="keyword">Neural Network</span>
-                <p>딥러닝의 수학적 기초부터 신경망 아키텍처를 스크래치로 구현하며 AI 연구를 위한 시스템적 기반을 다지는 스터디입니다.</p>
-            </div>
-            
-            <div class="project-card">
-                <h3>딥러닝 기초 및 아키텍처 스터디</h3>
-                <span class="keyword">Deep Learning</span>
-                <span class="keyword">Gradient Descent</span>
-                <span class="keyword">CNN</span>
-                <p>GDGOC 활동으로 인공지능 및 딥러닝 기초 스터디를 1년간 진행하였고, 연구실에서 MIT Introduction to Deep Learning 강의로 딥러닝의 수학적 구조 및 아키텍처의 기초를 다졌습니다.</p>
-                <a href="/blog/posts/deep-learning-study/" target="_blank" class="card-link">GDGOC 딥러닝 기초 스터디 ➔</a>
-            </div>
-
-            <div class="project-card">
-                <h3>Pytorch를 이용한 데이터 파이프라인 스터디(Kaggle)</h3>
-                <span class="keyword">Data Preprocessing</span>
-                <span class="keyword">Machine Learning</span>
-                <span class="keyword">Pytorch</span>
-                <p>Kaggle 머신러닝 프로젝트를 통해서 실제 데이터셋 전처리와 모델 학습의 전체 파이프라인을 구성하고 사이클을 돌려보면서 실무적 경험을 쌓고, 스코어를 올리기 위해 다양한 방법을 써보며 데이터를 다루었습니다.
-                    GDGOC 겨울 프로젝트의 일환으로 kaggle competition "Predict Customer Churn"에 참여하여 전처리 및 데이터 가공 역할을 맡았습니다.
-                </p>
-                <a href="https://www.kaggle.com/taeyeon0102/code" target="_blank" class="card-link">Kaggle Projects ➔</a><br>
-                <a href="https://www.kaggle.com/code/tck1208/0-914-churn-prediction-imbalancehandling-stacking/edit" target="_blank" class="card-link">Kaggle Competition ➔</a>
-            </div>
-
+            <div id="research-list"></div>
         </section>
 
-        <!-- 3. 프로젝트 -->
+        <!-- 4. 프로젝트 (동적 렌더링 영역) -->
         <section id="projects">
             <h2>Projects</h2>
-
-            <!-- GDGOC 온디바이스 AI 프로젝트 -->
-            <div class="project-card">
-                <h3>실시간 온디바이스 보안 시스템 'Muggle Blocker' 개발 (PM & AI core)</h3>
-                <span class="keyword">On-device AI</span>
-                <span class="keyword">MediaPipe</span>
-                <span class="keyword">Multi-threading</span>
-                <span class="keyword">Optimization</span>
-                
-                <p><strong>GDGOC 온디바이스 AI 프로젝트 (수료식 발표)</strong></p>
-                <p>인가되지 않은 사용자(Muggle)로부터 노트북을 보호하는 실시간 엣지 AI 보안 시스템을 기획하고 개발했습니다.</p>
-                <ul>
-                    <li><strong>아키텍처 최적화:</strong> 고속 탐지를 위한 초경량 모델(MediaPipe BlazeFace)과 신원 검증을 위한 무거운 모델(ResNet34)을 멀티 스레드로 분리하여 웹캠 환경의 프레임 드랍(지연)을 방지했습니다.</li>
-                    <li><strong>연산량 트러블슈팅:</strong> 객체 탐지 연산량을 줄이기 위해 ROI 크롭을 도입했으나 해상도 저하로 인식률이 떨어지는 문제를 발견하고, Zero-padding 기법을 적용해 원본 해상도를 유지하면서 연산 최적화에 성공했습니다.</li>
-                    <li><strong>협업 리딩:</strong> Mac과 Windows 간의 dlib 및 CMake 의존성 충돌을 해결하여 빌드 환경을 통일하고, UI 상태(NORMAL/AWAY) 에셋 핸드오프를 주도했습니다.</li>
-                </ul>
-                
-                <!-- 블로그 글 작성 후 아래 링크를 활성화하세요 -->
-                <!-- <a href="/blog/기술-포스팅-링크" class="card-link">기술 최적화 노트 보러가기 ➔</a> -->
-                <!-- <a href="/blog/협업-포스팅-링크" class="card-link">협업 및 PM 회고 보러가기 ➔</a> -->
-                <a href="https://github.com/taeyeon0102/MuggleBlocker" class="card-link" target="_blank">GitHub ➔</a>
-            </div>
-
-
+            <div id="projects-list"></div>
         </section>
 
-        <!-- 3. 대외 활동 및 자기관리 섹션 -->
+        <!-- 5. 대외 활동 및 자기관리 섹션 -->
         <section id="activities">
             <h2>Activities & Personal Drive</h2>
 
             <div class="activity-list">
-                <!-- 1. 꾸준한 개인 학습 아카이빙 -->
                 <div class="activity-item">
                     <h4>Algorithm & CS Study Archiving</h4>
                     <p>자료구조(Heap, BST 등) 및 알고리즘 분석(Big-O)과 컴퓨터 구조(ARM Assembly, Memory Hierarchy) 학습 내용을 꾸준히 마크다운으로 정리하여 블로그와 Notion에 기록하고 있습니다.</p>
                 </div>
-
             </div>
         </section>
     </main>
@@ -124,17 +153,12 @@
     <!-- 하단 푸터 -->
     <footer>
         <p>Copyrights &copy; 2026 Kim Tae Yeon. All rights reserved.</p>
-
-        <!-- Contact Information with a phone number and an email address -->
         <p> TEL. 010-5572-3246 | <a href="mailto:tayyynnn@hufs.ac.kr">Email: tayyynnn@hufs.ac.kr</a> </p>
-
-        <!-- "Back to Top" link -->
         <a href="#top" class="back-to-top">
             &uarr; Back to top
         </a>
-
-
     </footer>
 
+    <script type="module" src="./js/main.js"></script>
 </body>
 </html>

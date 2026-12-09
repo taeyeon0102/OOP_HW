@@ -1,0 +1,49 @@
+[
+  {
+    "category": "research",
+    "title": "CMU 11-785 Deep Learning 기초 원리 및 구현 스터디 (진행중)",
+    "keywords": ["Deep Learning", "CMU 11-785", "Neural Network"],
+    "content": "딥러닝의 수학적 기초부터 신경망 아키텍처를 스크래치로 구현하며 AI 연구를 위한 시스템적 기반을 다지는 스터디입니다.",
+    "links": []
+  },
+  {
+    "category": "research",
+    "title": "딥러닝 기초 및 아키텍처 스터디",
+    "keywords": ["Deep Learning", "Gradient Descent", "CNN"],
+    "content": "GDGOC 활동으로 인공지능 및 딥러닝 기초 스터디를 1년간 진행하였고, 연구실에서 MIT Introduction to Deep Learning 강의로 딥러닝의 수학적 구조 및 아키텍처의 기초를 다졌습니다.",
+    "links": [
+      {
+        "label": "GDGOC 딥러닝 기초 스터디 ➔",
+        "url": "/blog/posts/deep-learning-study/"
+      }
+    ]
+  },
+  {
+    "category": "research",
+    "title": "Pytorch를 이용한 데이터 파이프라인 스터디(Kaggle)",
+    "keywords": ["Data Preprocessing", "Machine Learning", "Pytorch"],
+    "content": "Kaggle 머신러닝 프로젝트를 통해서 실제 데이터셋 전처리와 모델 학습의 전체 파이프라인을 구성하고 사이클을 돌려보면서 실무적 경험을 쌓고, 스코어를 올리기 위해 다양한 방법을 써보며 데이터를 다루었습니다. GDGOC 겨울 프로젝트의 일환으로 kaggle competition \"Predict Customer Churn\"에 참여하여 전처리 및 데이터 가공 역할을 맡았습니다.",
+    "links": [
+      {
+        "label": "Kaggle Projects ➔",
+        "url": "https://www.kaggle.com/taeyeon0102/code"
+      },
+      {
+        "label": "Kaggle Competition ➔",
+        "url": "https://www.kaggle.com/code/tck1208/0-914-churn-prediction-imbalancehandling-stacking/edit"
+      }
+    ]
+  },
+  {
+    "category": "projects",
+    "title": "실시간 온디바이스 보안 시스템 'Muggle Blocker' 개발 (PM & AI core)",
+    "keywords": ["On-device AI", "MediaPipe", "Multi-threading", "Optimization"],
+    "content": "**GDGOC 온디바이스 AI 프로젝트 (수료식 발표)**\n인가되지 않은 사용자(Muggle)로부터 노트북을 보호하는 실시간 엣지 AI 보안 시스템을 기획하고 개발했습니다.\n- **아키텍처 최적화:** 고속 탐지를 위한 초경량 모델(MediaPipe BlazeFace)과 신원 검증을 위한 무거운 모델(ResNet34)을 멀티 스레드로 분리하여 웹캠 환경의 프레임 드랍(지연)을 방지했습니다.\n- **연산량 트러블슈팅:** 객체 탐지 연산량을 줄이기 위해 ROI 크롭을 도입했으나 해상도 저하로 인식률이 떨어지는 문제를 발견하고, Zero-padding 기법을 적용해 원본 해상도를 유지하면서 연산 최적화에 성공했습니다.\n- **협업 리딩:** Mac과 Windows 간의 dlib 및 CMake 의존성 충돌을 해결하여 빌드 환경을 통일하고, UI 상태(NORMAL/AWAY) 에셋 핸드오프를 주도했습니다.",
+    "links": [
+      {
+        "label": "GitHub ➔",
+        "url": "https://github.com/taeyeon0102/MuggleBlocker"
+      }
+    ]
+  }
+]
