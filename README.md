@@ -3,8 +3,10 @@ Before(source): [taeyeon0102.github.io](https://taeyeon0102.github.io)
 
 ## OOP Portfolio Catalog & Dynamic Card Generator
 
-정적 HTML로 하드코딩되어 있던 개인 포트폴리오 페이지를 **순수 JavaScript(ES Modules) 기반의 객체지향 프로그래밍(OOP) 아키텍처**로 리팩토링한 프로젝트입니다.  
-데이터 검증, 목록 관리, DOM 렌더링, 이벤트 조율의 책임을 4개의 독립된 클래스로 분리하고, 실시간 검색·키워드 필터링·동적 카드 생성기(미니 마크다운 지원) 기능을 구현했습니다.
+정적 HTML로 하드코딩되어 있던 개인 포트폴리오 페이지를 **순수 JavaScript(ES Modules) 기반의 객체지향 프로그래밍(OOP) 아키텍처**로 리팩토링한 프로젝트입니다.
+
+* **개선 대상 및 이유(Why):** 기존 정적 HTML 방식에서는 연구·프로젝트 항목을 추가하거나 수정할 때마다 `index.html`의 카드 마크업을 직접 복사·편집해야 해 유지보수가 번거롭고 형식 오류 위험이 있었으며, 원하는 항목을 찾는 검색·필터 기능이 없었습니다.
+* **변경 방식:** 포트폴리오 데이터를 `data/initialData.json`으로 분리하고, 데이터 검증(`PortfolioItem`), 목록 관리(`PortfolioCatalog`), DOM 렌더링(`PortfolioRenderer`), 이벤트 조율(`PortfolioApp`) 책임을 4개 클래스로 분리해 실시간 검색·키워드 필터링·동적 카드 생성(미니 마크다운 지원)을 구현했습니다.
 
 > * 서버 없는 정적 웹페이지 환경에 맞춰 카드 생성기를 별도 페이지 대신 접이식(`<details>`) UI로 통합했습니다.
 > * 런타임 인메모리(`PortfolioCatalog`) 상태로 동작하며, 새로고침 시 `data/initialData.json`의 초기 데이터로 복원됩니다.
@@ -159,18 +161,21 @@ classDiagram
 
 ### 4-1. 규칙 유지 및 예외 처리 검증 (`<form novalidate>` 기준)
 
-| 테스트 시나리오 | 입력값 | 기대 결과 및 확인 |
-| :--- | :--- | :--- |
-| 정상 카드 추가 | 유효한 카테고리·제목·키워드·내용·URL | 해당 섹션 즉시 렌더링 및 신규 키워드 필터 버튼 자동 생성 |
-| 빈 제목 / 공백 제목 | `title: "   "` | `PortfolioItem` 예외 발생 → 오류 피드백 출력, 기존 카드 목록·폼 입력 유지 |
-| 잘못된 URL 프로토콜 | `linkUrl: "javascript:alert(1)"` 또는 `"ftp://..."` | `PortfolioItem` URL 형식 예외 → 등록 거부, 기존 상태 유지 |
-| 불완전한 링크 입력 | `linkLabel: "GitHub"`, `linkUrl: ""` | `PortfolioItem` 필수 텍스트 예외 → 불완전한 링크 차단 |
-| 동일 카테고리 중복 제목 | 기존 `"CNN 스터디"` 존재 시 `"cnn 스터디"` 입력 | `PortfolioCatalog.#isDuplicate` 차단 → 중복 등록 거부, `count` 불변 |
-| 스크립트 태그 주입 | `content: "<script>alert(1)</script>"` | `textContent` 렌더링으로 스크립트 미실행, 일반 텍스트로 안전 출력 |
+### 4-1. 규칙 유지 및 예외 처리 검증 (`<form novalidate>` 기준)
 
-### 4-2. 변경 용이성 및 향후 확장 계획
-* **변경 영향 범위 국소화:** `data/initialData.json` 수정만으로 새 항목과 필터 버튼이 자동 반영되며, 마크다운 문법 확장 시에도 `PortfolioRenderer`와 `PortfolioItem`의 파싱 메서드만 수정하면 됩니다.
-* **향후 확장 계획 (완료일 기준 최신순 정렬 & 영속화):** 현재 구조는 계층이 분리되어 있으므로 추후 `PortfolioItem`에 `#completedDate` 검증을, `PortfolioCatalog`에 내림차순 정렬을, `PortfolioRenderer`에 날짜 표시를 각각 독립적으로 추가할 수 있으며, `localStorage` 직렬화 계층을 연결해 새로고침 후에도 데이터를 유지하도록 확장할 수 있습니다.
+| 테스트 시나리오 | 입력·요청 조건 | 예상 결과 | 실제 확인 결과 |
+| :--- | :--- | :--- | :--- |
+| 정상 카드 추가 | 유효한 카테고리·제목·키워드·내용·URL 입력 후 제출 | 해당 섹션 즉시 렌더링 및 신규 키워드 필터 버튼 생성 | 카드 렌더링 및 필터 버튼 자동 추가 확인 |
+| 빈 제목 / 공백 제목 | `title: "   "` 입력 후 제출 | `PortfolioItem` 예외 발생, 오류 피드백 출력 및 기존 상태 유지 | 오류 메시지 출력 및 기존 목록·폼 입력 보존 확인 |
+| 잘못된 URL 프로토콜 | `linkUrl: "javascript:alert(1)"` 또는 `"ftp://..."` | `PortfolioItem` URL 형식 예외로 등록 거부 | 등록 차단 및 오류 안내 문구 출력 확인 |
+| 불완전한 링크 입력 | `linkLabel: "GitHub"`, `linkUrl: ""` | `PortfolioItem` 필수 텍스트 예외로 등록 거부 | 불완전한 링크 등록 차단 확인 |
+| 동일 카테고리 중복 제목 | 기존 `"CNN 스터디"` 존재 시 `"cnn 스터디"` 입력 | `PortfolioCatalog.#isDuplicate` 차단, `count` 불변 | 중복 등록 거부 및 기존 카드 개수 유지 확인 |
+| 스크립트 태그 주입 | `content: "<script>alert(1)</script>"` | `textContent` 렌더링으로 스크립트 미실행 | 스크립트 실행 없이 일반 문자열로 출력 확인 |
+
+### 4-2. 다른 방식과 비교한 이점·비용·한계 및 확장 계획
+* **이점 (Benefits):** 데이터(`JSON`), 검증 규칙(`Item`/`Catalog`), 화면 출력(`Renderer`)이 분리되어 새 항목 추가 시 코드 수정이 불필요하며, 마크다운 문법 확장 시에도 파싱 메서드만 수정하면 되어 변경 영향 범위가 국소화됩니다.
+* **비용 (Costs):** 단일 스크립트 파일에 절차적으로 작성하는 방식과 비교해 클래스·파일 분리, 생성자 Guard Check, 방어적 복사(`Snapshot Out`), `main.js` 의존성 조립 등 초기 설계와 코드 작성량이 증가하는 구조적 비용이 따릅니다.
+* **한계 및 향후 확장 계획:** 백엔드가 없는 정적 환경이므로 런타임에 추가한 카드는 새로고침 시 `initialData.json`으로 초기화됩니다. 추후 계층별 책임을 유지한 채 `PortfolioItem`에 `#completedDate` 검증을, `PortfolioCatalog`에 완료일 기준 최신순 정렬을, 그리고 `localStorage` 영속화 계층을 각각 독립적으로 확장할 수 있습니다.
 
 ---
 
