@@ -254,11 +254,11 @@ classDiagram
 
 ## 4. 객체지향(OOP) 설계 원칙 적용
 
-### ① 상태와 동작의 결합 및 단일 규칙 소유자 (Chapter 01)
+### ① 상태와 동작의 결합 및 단일 규칙 소유자
 * **Rule Owner (Tell, Don't Ask):** 기존 절차적 방식에서는 외부 코드가 객체의 필드를 꺼내 직접 문자열을 비교했지만, 리팩토링 후에는 `PortfolioItem`이 자신의 상태를 바탕으로 `hasKeyword()`, `matchesQuery()`, `matches()`를 직접 수행합니다. `PortfolioCatalog.filter()`는 카드의 내부 구현(예: 마크다운 기호 제거 방식)을 몰라도 `item.matches(keyword, query)` 한 줄로 협력을 위임합니다.
 * **변경 가능성의 은닉:** 검색용 텍스트 정제(`#getPlainContent`)와 마크다운 DOM 파싱(`#renderMarkdown`)을 각 책임 객체 내부로 숨겨, 추후 마크다운 문법이 확장되더라도 외부 호출부 코드가 깨지지 않도록 설계했습니다.
 
-### ② 캡슐화, 객체 불변식(Invariants) 및 Failure Atomicity (Chapter 02)
+### ② 캡슐화, 객체 불변식(Invariants) 및 Failure Atomicity
 * **언어 차원의 엄격한 은닉 (`#private`):** JavaScript의 ECMAScript Private Fields(`#`)를 사용해 외부에서 `item.#title = ""`이나 `catalog.#items.length = 0` 같은 직접 수정(Direct Write)을 문법 수준에서 차단했습니다.
 * **접근 제어와 값 검증의 분리:** `private` 선언만으로는 잘못된 데이터 입력을 막을 수 없으므로, **생성자(First Gate)**와 **변경 메서드(`addItem`)**에 명시적 **Guard Check**를 배치해 아래 불변식을 항상 유지합니다.
 
@@ -276,12 +276,12 @@ classDiagram
 * **Failure Atomicity (실패 원자성):**
   * `PortfolioApp.#handleFormSubmit()`은 `new PortfolioItem()`과 `catalog.addItem()`이 모두 성공한 뒤에만 `form.reset()`, `#resetFilters()`, `#renderAll()`을 실행합니다. 어느 한 단계라도 검증에 실패하면 즉시 `catch`로 분기되어 기존 카탈로그 데이터, 현재 필터 상태, 사용자가 입력 중이던 폼 내용이 전혀 훼손되지 않습니다.
 
-### ③ 의존성 주입(DI)과 Composition Root (Chapter 03)
+### ③ 의존성 주입(DI)과 Composition Root
 * **생성자 주입 (Constructor Injection):** `PortfolioApp`은 내부에서 `new PortfolioCatalog()`나 `new PortfolioRenderer()`를 직접 생성하지 않고 생성자 인자로 주입받습니다. 덕분에 `PortfolioApp`과 구체 구현 간의 결합도(Coupling)가 낮아지고 각 클래스의 응집도(Cohesion)가 높아집니다.
 * **Composition Root (`main.js`):** DOM 요소 탐색(`document.getElementById`)과 모든 협력 객체의 생성·연결을 `main.js` 한 곳으로 집중시켜, HTML 구조나 데이터 소스가 변경되더라도 핵심 도메인·컨트롤러 클래스는 수정할 필요가 없습니다.
 * **XSS 방어와 표현 계층 분리:** `PortfolioRenderer`는 사용자 입력을 `innerHTML`에 대입하지 않고 `document.createElement`, `textContent`, `DocumentFragment`만으로 DOM을 조립합니다.
 
-### ④ 상속(Inheritance) 대신 합성(Composition)과 위임(Delegation) 선택 (Chapter 04)
+### ④ 상속(Inheritance) 대신 합성(Composition)과 위임(Delegation) 선택
 * **설계 결정:** `ResearchItem extends PortfolioItem`, `ProjectItem extends PortfolioItem`처럼 카테고리별 상속 계층을 만들 수도 있었으나, 현재 두 카테고리는 필드 구조와 검증·검색 규칙이 동일하고 섹션 배치만 다릅니다. 불필요한 상속은 상위 클래스 구현 변경 시 하위 클래스까지 영향을 받는 강한 결합을 유발하므로, **하나의 `PortfolioItem` 모델 + `PortfolioCatalog`/`PortfolioRenderer`의 합성 및 위임 구조**를 선택했습니다.
 * **확장 시 동적 바인딩 전략:** 만약 향후 `ResearchItem`에 논문 인용(BibTeX) 포맷이 추가되고 `ProjectItem`에 데모 실행·기여도 계산 등 카테고리 고유의 동작이 분기된다면, `PortfolioItem`을 기반 클래스로 두고 각 서브클래스가 공통 메서드(예: `formatSummary()`)를 오버라이딩(Overriding)하도록 확장해 `if/else` 분기 없는 동적 바인딩(Dynamic Dispatch)으로 자연스럽게 전환할 수 있습니다.
 
@@ -304,3 +304,9 @@ classDiagram
 * **데이터 추가만으로 화면 자동 반영:** `data/initialData.json`에 항목 객체 하나만 추가하면 HTML이나 JS 코드를 전혀 수정하지 않고도 해당 섹션 카드, 키워드 필터 버튼, 검색 대상에 자동 반영됩니다.
 * **런타임 동적 확장 (카드 생성기):** 화면의 `+ 새 포트폴리오 카드 추가하기` 폼에서 기존에 없던 새 키워드(예: `Quantization`, `CUDA`)와 미니 마크다운(`**강조**`, `- 리스트`)으로 카드를 추가하면, `PortfolioCatalog.getAllKeywords()`를 통해 새 필터 버튼이 즉시 생성되고 필터링·검색까지 바로 동작합니다.
 * **변경 영향 범위 국소화:** 예를 들어 마크다운에 `*기울임*` 문법을 추가하고 싶다면 `PortfolioRenderer.#appendFormattedText()`와 `PortfolioItem.#getPlainContent()`만 수정하면 되며, `PortfolioCatalog`·`PortfolioApp`·`index.html`은 전혀 수정할 필요가 없습니다.
+
+### 5-3. 향후 확장 계획 (완료일 기준 최신순 정렬)
+현재는 등록 순서와 카테고리·키워드·검색어 조건을 기준으로 목록을 제공하지만, 추후 각 항목에 **완료일(`completedDate`)**을 추가해 최신순으로 정렬하는 기능을 확장할 수 있습니다. 현재 구조에서는 책임이 분리되어 있어 각 계층의 역할만 확장하면 됩니다.
+* **`PortfolioItem`:** `#completedDate` 필드와 유효한 날짜 형식인지 검증하는 Guard Check 추가
+* **`PortfolioCatalog`:** `filter()` 또는 정렬 메서드에서 완료일 기준 내림차순 정렬 로직 추가
+* **`PortfolioRenderer` / `index.html`:** 폼에 날짜 입력 필드(`<input type="date">`)와 카드 내 완료일 표시 요소 추가
